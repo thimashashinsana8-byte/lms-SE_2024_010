@@ -1,8 +1,7 @@
 
 package lms;
 
-import lms.model.Book;
-import lms.model.Member;
+import lms.model.*;
 import lms.service.Library;
 
 public class Main {
@@ -11,27 +10,29 @@ public class Main {
 
         Library library = new Library();
         try{
-        Book b1 = new Book("Clean Code", "Robert C. Martin", "978-0132350884");
+            Book b1 = new Book("B001", "Clean Code", "Robert C. Martin");
+            Book b2 = new Book("B002", "Effective Java", "Joshua Bloch");
+            DVD d1 = new DVD("D001", "Introduction to Algorithms", 120);
 
-        Book b2 = new Book("Effective Java", "Joshua Bloch", "978-0134685991");
+        library.addItem(b1);
+        library.addItem(b2);
+        library.addItem(d1);
 
-        Book b3 = new Book("The Pragmatic Programmer", "Hunt & Thomas", "978-0135957059");
+        Member m1 = new Staff("M001", "Nadeesha Perera");
 
-        library.addBook(b1);
-        library.addBook(b2);
-        library.addBook(b3);
-
-        Member m1 = new Member("M001", "Nadeesha Perera");
-
-        Member m2 = new Member("M002", "Kasun Silva");
+        Member m2 = new Student("M002", "Kasun Silva");
 
         library.addMember(m1);
         library.addMember(m2);
 
-        library.listBooks();
+        library.listItems();
         library.listMembers();
+        library.printAllLateFees(3);
 
-        library.addBook(new Book("", "Nobody", "000-0000000000"));
+        library.streamIfPossible(d1);
+        library.streamIfPossible(b1);
+
+        library.addItem(new Book("", "Nobody", "000-0000000000"));
 
         } catch (IllegalArgumentException e) {
             System.err.println("Rejected invalid book: " + e.getMessage());
