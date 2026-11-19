@@ -6,8 +6,8 @@ public class LibraryItem {
     private boolean isBorrowed;
 
     public  LibraryItem(String title, String id){
-        setId(this.id);
-        setTitle(this.title);
+        setId(id);
+        setTitle(title);
         this.isBorrowed=false;
     }
 
