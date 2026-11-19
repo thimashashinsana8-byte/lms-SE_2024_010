@@ -4,10 +4,12 @@ public class Member {
     private String memberID;
     private String memberName;
     private int borrowedCount;
+    private int maxBorrowLimit;
 
-    public Member(String memberID,String memberName){
+    public Member(String memberID,String memberName,int maxBorrowLimit){
         setMemberID(memberID);
         setMemberName(memberName);
+        this.maxBorrowLimit = maxBorrowLimit;
         setBorrowedCount(0);
     }
     public void setMemberID(String memberID){
@@ -35,6 +37,7 @@ public class Member {
         return borrowedCount;
     }
 
+    public int getMaxBorrowLimit() {return maxBorrowLimit;}
 
     public void incrementBorrowedCount() {
         setBorrowedCount(this.borrowedCount + 1);
@@ -50,8 +53,10 @@ public class Member {
 
         @Override
     public String toString() {
-        return "Member{id='" + memberID
-                + "', name='" + memberName
-                + "', borrowedCount=" + borrowedCount + "}";
-    }
+            return getClass().getSimpleName()
+                    + "{id='" + memberID
+                    + "', name='" + memberName
+                    + "', borrowedCount=" + borrowedCount
+                    + ", maxBorrowLimit=" + maxBorrowLimit + "}";
+        }
 }
