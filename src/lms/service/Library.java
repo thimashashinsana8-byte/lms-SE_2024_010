@@ -20,12 +20,12 @@ public class Library {
     }
     public void addItem(Book book) {
         items.add(book);
-        System.out.println("Added via addItem(Book) - extra step: logging to 'new arrivals': " + book.getTitle());
+        System.out.println("Added via addItem(Book) : " + book.getTitle());
     }
 
     public void addItem(DVD dvd) {
         items.add(dvd);
-        System.out.println("Added via addItem(DVD) - extra step: checking disc condition: " + dvd.getTitle());
+        System.out.println("Added via addItem(DVD) : " + dvd.getTitle());
     }
 
     public void addMember(Member member) {
