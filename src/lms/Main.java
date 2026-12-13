@@ -10,9 +10,9 @@ public class Main {
 
         Library library = new Library();
         try{
-            Book b1 = new Book("B001", "Clean Code", "Robert C. Martin");
-            Book b2 = new Book("B002", "Effective Java", "Joshua Bloch");
-            DVD d1 = new DVD("D001", "Introduction to Algorithms", 120);
+            Book b1 = new Book("Clean Code", "B001", "Robert C. Martin");
+            Book b2 = new Book("Effective Java", "B002", "Joshua Bloch");
+            DVD d1 = new DVD("Introduction to Algorithms", "D001", 120);
 
         library.addItem(b1);
         library.addItem(b2);
