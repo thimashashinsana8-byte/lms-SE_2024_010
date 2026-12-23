@@ -1,4 +1,3 @@
-
 package lms;
 
 import lms.model.*;
@@ -9,35 +8,41 @@ public class Main {
     public static void main(String[] args) {
 
         Library library = new Library();
-        try{
-            Book b1 = new Book("Clean Code", "B001", "Robert C. Martin");
-            Book b2 = new Book("Effective Java", "B002", "Joshua Bloch");
-            DVD d1 = new DVD("Introduction to Algorithms", "D001", 120);
 
-        library.addItem(b1);
-        library.addItem(b2);
-        library.addItem(d1);
+        Book book = new Book("B001", "Clean Code", "Robert C. Martin");
+        DVD dvd = new DVD("D001", "Introduction to Algorithms", 120);
+        Magazine magazine = new Magazine("M001", "Software Weekly", 25);
 
-        Member m1 = new Staff("M001", "Nadeesha Perera");
+        Student student = new Student("S001", "Nadeesha Perera");
+        Staff staff = new Staff("ST001", "Mr. Kasun Silva");
 
-        Member m2 = new Student("M002", "Kasun Silva");
+        library.addItem(book);
+        library.addItem(dvd);
+        library.addItem(magazine);
 
-        library.addMember(m1);
-        library.addMember(m2);
+        library.addMember(student);
+        library.addMember(staff);
+        System.out.println();
 
-        library.listItems();
-        library.listMembers();
         library.printAllLateFees(3);
+        System.out.println();
 
-        library.streamIfPossible(d1);
-        library.streamIfPossible(b1);
+        System.out.println("--- Loans ---");
 
-        library.addItem(new Book("", "Nobody", "000-0000000000"));
+        library.lend(book, student);
+        library.lend(book, staff);
 
-        } catch (IllegalArgumentException e) {
-            System.err.println("Rejected invalid book: " + e.getMessage());
-        }
+        library.lend(dvd, staff);
+        library.lend(magazine, staff);
+        System.out.println();
 
+        System.out.println("--- Reservations ---");
 
+        library.reserveIfPossible(book, staff);
+        library.reserveIfPossible(dvd, staff);
+
+        System.out.println();
+
+        library.printMembersByActivity();
     }
 }
