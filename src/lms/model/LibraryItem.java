@@ -1,52 +1,78 @@
+
 package lms.model;
 
-public class LibraryItem {
+public abstract class LibraryItem implements Loanable {
     private String id;
     private String title;
     private boolean isBorrowed;
 
-    public  LibraryItem(String title, String id){
+    public LibraryItem(String id, String title) {
         setId(id);
         setTitle(title);
-        this.isBorrowed=false;
+        this.isBorrowed = false;
     }
 
-    public void setId(String id) {
-        if(id==null||id.isBlank()){
-            throw new IllegalArgumentException("Id can not be blank.");
-        }
-        this.id = id;
-    }
-
-    public void setTitle(String title) {
-        if(title==null||title.isBlank()){
-            throw new IllegalArgumentException("Title cannot be blank.");
-        }
-        this.title = title;
-    }
-
-    public boolean isBorrowed() {
-        return isBorrowed;
+    public String getId() {
+        return id;
     }
 
     public String getTitle() {
         return title;
     }
 
-    public String getId() {
-        return id;
+    public boolean isBorrowed() {
+        return isBorrowed;
     }
-    public void borrowItem() {
-        this.isBorrowed = true;
+
+    public void setId(String id) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("ID cannot be blank");
+        }
+        this.id = id;
     }
-    public void returnItem() {
-        this.isBorrowed = false;
+
+    public void setTitle(String title) {
+        if (title == null || title.isBlank()) {
+            throw new IllegalArgumentException("Title cannot be blank");
+        }
+        this.title = title;
     }
-    public double calculateLateFee(int daysLate) {
-        return daysLate * 10.0;
+
+    public void setBorrowed(boolean borrowed) {
+        this.isBorrowed = borrowed;
     }
 
     @Override
+    public void loan(Member member) {
+
+        if (isBorrowed()) {
+            System.out.println(getTitle() + " is already on loan.");
+            return;
+        }
+
+        if (member.getBorrowedCount() >= member.getMaxBorrowLimit()) {
+            System.out.println(member.getMemberName() + " has reached the borrowing limit.");
+            return;
+        }
+
+        setBorrowed(true);
+        member.incrementBorrowedCount();
+        System.out.println(getTitle() + " loaned to " + member.getMemberName());
+    }
+
+    @Override
+    public void returnItem() {
+        setBorrowed(false);
+        System.out.println(getTitle() + " returned.");
+    }
+    public abstract double calculateLateFee(int daysLate);
+
+    @Override
     public String toString() {
-        return getClass().getSimpleName() + "{id='" + id + "', title='" + title + "', borrowed=" + isBorrowed + "}";    }
+        return getClass().getSimpleName() +
+                "{id='" + id +
+                "', title='" + title +
+                "', borrowed=" + isBorrowed +
+                "}";
+    }
 }
