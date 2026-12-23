@@ -1,12 +1,10 @@
 package lms.service;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.ArrayList;
 
-import lms.model.Book;
-import lms.model.DVD;
-import lms.model.LibraryItem;
-import lms.model.Member;
+import lms.model.*;
 
 public class Library {
 
@@ -65,12 +63,38 @@ public class Library {
         for (LibraryItem item : items) {
             System.out.println(item.getTitle() + ": " +item.calculateLateFee(daysLate));
         }
+
     }
     public void streamIfPossible(LibraryItem item) {
         if (item instanceof DVD dvd) {
             System.out.println("Streaming \"" + dvd.getTitle() + "\" (" + dvd.getDurationMinutes() + " min)...");
         } else {
             System.out.println(item.getTitle() + " cannot be streamed - it isn't a DVD.");
+        }
+    }
+
+    public void lend(Loanable thing, Member member) {
+        thing.loan(member);
+    }
+    public void reserveIfPossible(LibraryItem item, Member member) {
+
+        if (item instanceof Reservable r) {
+            r.reserve(member);
+        } else {
+            System.out.println(item.getTitle() + " cannot be reserved.");
+        }
+    }
+
+    public void printMembersByActivity() {
+
+        System.out.println("--- Members ranked by activity ---");
+
+        List<Member> sortedMembers = new ArrayList<>(members);
+
+        Collections.sort(sortedMembers);
+
+        for (Member member : sortedMembers) {
+            System.out.println(member.getMemberName() + " (" + member.getBorrowedCount() +" borrowed)");
         }
     }
 
